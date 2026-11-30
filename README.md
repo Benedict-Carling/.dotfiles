@@ -21,6 +21,7 @@ This repository contains my dotfiles for bootstrapping a new Mac for development
 - **`install.sh`** - Bootstraps a new Mac: installs Homebrew if missing, symlinks the shell and Git configuration, installs the Brewfile, and sets up Git identity and signing from your GitHub account
 - **`update.sh`** - Syncs Homebrew with the Brewfile and checks it for vulnerabilities, then updates Antidote plugins, uv tools and Pythons, Rust and ESP32 toolchains, and Google Cloud CLI components
 - **`scripts/audit.sh`** - Report of what a Mac has installed and what conflicts with these dotfiles
+- **`scripts/macos-defaults.sh`** - Applies macOS settings (no smart quotes, dashes, auto-correct or auto-capitalisation; no recent apps in the Dock); run by `install.sh`
 - **`scripts/setup-git-identity.sh`** - Signs in with `gh`, writes your name, email and signing key to your personal `~/.gitconfig`, and registers the key with GitHub
 - **`scripts/bundle-plugins.zsh`** - Regenerates the Antidote plugin bundle safely
 - **`scripts/benchmark-shell.py`** and **`tests/test_shell.py`** - Shell startup benchmark and integration tests

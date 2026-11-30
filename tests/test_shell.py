@@ -185,6 +185,18 @@ class ShellTests(unittest.TestCase):
             self.assertIn(call, calls)
         self.assertIn("Update finished with errors", result.stderr)
 
+    def test_macos_defaults_keeps_going_after_failures(self):
+        bin_dir, log = self.stubs(defaults='[[ $3 == NSAutomaticDashSubstitutionEnabled ]] && exit 1; exit 0',
+                                  killall="exit 0")
+        result = subprocess.run(["/bin/bash", str(ROOT / "scripts/macos-defaults.sh")],
+                                env={"HOME": str(self.home), "PATH": f"{bin_dir}:/usr/bin:/bin"},
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        calls = log.read_text()
+        self.assertIn("defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false", calls)
+        self.assertIn("defaults write com.apple.dock show-recents -bool false", calls)
+        self.assertIn("killall Dock", calls)
+
     def test_update_reports_instead_of_uninstalling_when_keeping_unlisted(self):
         env = self.fake_antidote("print 'true'")
         bin_dir, log = self.stubs(brew=f'''[[ $1 == --prefix ]] && echo "{env["HOMEBREW_PREFIX"]}" && exit 0

@@ -59,6 +59,9 @@ case "$(readlink "$HOME/.gitconfig")" in
   "$DOTFILES_DIR"/*) rm "$HOME/.gitconfig" ;;
 esac
 
+echo "Applying macOS settings..."
+"$DOTFILES_DIR/scripts/macos-defaults.sh" || status=1
+
 echo "Installing packages from Brewfile..."
 brew bundle --file "$DOTFILES_DIR/Brewfile" || {
   echo "Some Brewfile entries failed; rerun install.sh or update.sh once resolved." >&2
