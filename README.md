@@ -12,6 +12,7 @@ This repository contains my dotfiles for bootstrapping a new Mac for development
 - **`.zsh_plugins.txt`** - Antidote plugin manifest (Git plugins, autosuggestions, syntax highlighting)
 - **`git/config`** - Shared Git settings (Delta pager, SSH signing format, rebase and diff defaults), linked to `~/.config/git/config`
 - **`git/ignore`** - Global gitignore preventing accidental OS, editor and secret commits, linked to `~/.config/git/ignore`
+- **`ghostty/config`** - Ghostty terminal settings (copy on select, Option as Alt, SSH shell integration), linked to `~/.config/ghostty/config`
 - **`starship.toml`** - Starship prompt configuration (Pure/minimalist style), loaded via `STARSHIP_CONFIG`
 - **`Brewfile`** - Homebrew formulae, casks and Mac App Store apps
 

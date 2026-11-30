@@ -1,5 +1,3 @@
-tap "stripe/stripe-cli"
-
 # Core Shell & Package / Runtime Managers
 brew "starship"     # Cross-shell prompt
 brew "antidote"     # Fast Zsh plugin manager
@@ -20,7 +18,7 @@ brew "dust"         # Visual terminal disk usage analyzer
 brew "git"
 brew "git-lfs"      # Git Large File Storage
 brew "gh"           # GitHub CLI
-brew "gitleaks"     # Secret scanner for git repos
+brew "betterleaks"  # Secret scanner for git repos (gitleaks successor)
 brew "osv-scanner"  # Dependency vulnerability scanner
 brew "cmake"
 brew "ninja"        # Fast build system
@@ -29,6 +27,7 @@ brew "wget"         # Internet file retriever
 brew "ffmpeg"       # Image/video handling
 brew "openjdk@25"   # Java LTS runtime (also required by nextflow)
 brew "go"
+brew "opencode"     # Terminal coding agent
 brew "typescript-language-server" # LSP for the Claude Code typescript-lsp plugin
 brew "goreleaser"
 brew "automake"
@@ -54,7 +53,7 @@ brew "cloudflared"
 brew "mongosh"
 brew "libpq"
 brew "nextflow"
-brew "stripe/stripe-cli/stripe", trusted: true
+brew "stripe-cli"
 
 # Mobile & Swift Development
 brew "cocoapods"

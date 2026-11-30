@@ -52,6 +52,7 @@ link() {
 link .zshrc .zshrc || status=1
 link git/config .config/git/config || status=1
 link git/ignore .config/git/ignore || status=1
+link ghostty/config .config/ghostty/config || status=1
 
 # ~/.gitconfig is now personal; drop the link left by the old layout.
 case "$(readlink "$HOME/.gitconfig")" in
