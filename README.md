@@ -1,6 +1,6 @@
 # .dotfiles
 
-This repository contains my dotfiles for bootstrapping a new Mac for development. It is completely submodule-free, featuring [fnm](https://github.com/Schniz/fnm) for Node.js, [`uv`](https://github.com/astral-sh/uv) for Python, [Starship](https://starship.rs/) for a minimal prompt, [Antidote](https://getantidote.github.io/) for static Zsh plugin bundling, and native SSH Git commit signing.
+This repository contains my dotfiles for bootstrapping a new Mac for development. It uses [fnm](https://github.com/Schniz/fnm) for Node.js, [`uv`](https://github.com/astral-sh/uv) for Python, [Starship](https://starship.rs/) for a minimal prompt, [Antidote](https://getantidote.github.io/) for static Zsh plugin bundling, and native SSH Git commit signing.
 
 ---
 
@@ -18,7 +18,7 @@ This repository contains my dotfiles for bootstrapping a new Mac for development
 ### Scripts
 
 - **`install.sh`** - Bootstraps a new Mac: installs Homebrew if missing, symlinks the shell and Git configuration, installs the Brewfile, and sets up Git identity and signing from your GitHub account
-- **`update.sh`** - Updates Homebrew packages, Antidote plugins, uv tools and Pythons, and Rust toolchains
+- **`update.sh`** - Syncs Homebrew with the Brewfile and checks it for vulnerabilities, then updates Antidote plugins, uv tools and Pythons, Rust and ESP32 toolchains, and Google Cloud CLI components
 - **`scripts/audit.sh`** - Report of what a Mac has installed and what conflicts with these dotfiles
 - **`scripts/setup-git-identity.sh`** - Signs in with `gh`, writes your name, email and signing key to your personal `~/.gitconfig`, and registers the key with GitHub
 - **`scripts/bundle-plugins.zsh`** - Regenerates the Antidote plugin bundle safely
@@ -26,7 +26,7 @@ This repository contains my dotfiles for bootstrapping a new Mac for development
 
 ### Ignore Files
 
-- **`.gitignore`** - Keeps `.tokens.zsh`, `.local.zsh`, `Brewfile.local`, macOS metadata, media files and temporary files out of this repository
+- **`.gitignore`** - Keeps `.tokens.zsh`, `.local.zsh`, `Brewfile.local`, macOS metadata and temporary files out of this repository
 
 ---
 
@@ -60,7 +60,7 @@ git clone https://github.com/<your-username>/.dotfiles.git ~/.dotfiles
 
 ### Step 3: Trim the Brewfile
 
-Remove anything from `Brewfile` that you do not want installed, and add your own tools. `update.sh` uninstalls Homebrew packages that are not listed, so the Brewfile should describe exactly what you use.
+Remove anything from `Brewfile` that you do not want installed, and add your own tools. `update.sh` uninstalls Homebrew packages, casks and Mac App Store apps that are not listed, so the Brewfile should describe exactly what you use.
 
 ### Step 4: Run the Installer
 
@@ -88,7 +88,7 @@ Settings written with `git config --global` go to your personal `~/.gitconfig`, 
 ~/.dotfiles/update.sh
 ```
 
-This updates Homebrew and installs or upgrades everything in the `Brewfile`, then **uninstalls any Homebrew package or cask that is not listed in the `Brewfile`** (see [Work Machines](#work-machines) to turn this off). Add tools to the `Brewfile` rather than installing them with `brew install` directly. It also checks Brewfile formulae for known vulnerabilities, updates Antidote plugins, upgrades uv tools and uv-managed Pythons, runs `rustup update`, updates espup and its toolchain when the ESP32 toolchain is installed, and updates Google Cloud CLI components. If a step fails, the remaining steps still run and the script exits with an error.
+This updates Homebrew and installs or upgrades everything in the `Brewfile`, then **uninstalls any Homebrew package, cask or Mac App Store app that is not listed in the `Brewfile`** (see [Work Machines](#work-machines) to turn this off). Add tools to the `Brewfile` rather than installing them with `brew install` directly. It also checks Brewfile formulae for known vulnerabilities, updates Antidote plugins, upgrades uv tools and uv-managed Pythons, runs `rustup update`, updates espup and its toolchain when the ESP32 toolchain is installed, and updates Google Cloud CLI components. If a step fails, the remaining steps still run and the script exits with an error.
 
 `.zshrc` points `HOMEBREW_BUNDLE_FILE_GLOBAL` at this `Brewfile`, so the `-g` flag works from any directory:
 

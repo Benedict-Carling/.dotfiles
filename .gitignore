@@ -8,13 +8,6 @@
 .local.zsh
 Brewfile.local
 
-# Wallpapers and media files (these are large binary files)
-*.webp
-*.jpg
-*.jpeg
-*.png
-*.gif
-
 # Temporary files
 *.tmp
 *.temp

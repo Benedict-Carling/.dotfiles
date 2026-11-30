@@ -93,13 +93,14 @@ cask "gcloud-cli"
 cask "miniconda"
 cask "azure-cli"
 cask "handy"
+cask "ghostty"
 
 # Mac App Store
 mas "Xcode", id: 497799835
 mas "TestFlight", id: 899247664
-mas "Pages", id: 409201541
-mas "Keynote", id: 409183694
-mas "Numbers", id: 409203825
+mas "Pages", id: 361309726
+mas "Keynote", id: 361285480
+mas "Numbers", id: 361304891
 mas "uBlock Origin Lite", id: 6745342698
 
 # Machine-specific packages; git-ignored.

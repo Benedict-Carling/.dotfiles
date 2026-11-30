@@ -14,6 +14,7 @@ if [[ -n $HOMEBREW_PREFIX ]]; then
   path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" $path)
   fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
   [[ -d "$HOMEBREW_PREFIX/opt/openjdk@25/bin" ]] && path=("$HOMEBREW_PREFIX/opt/openjdk@25/bin" $path)
+  [[ -d "$HOMEBREW_PREFIX/opt/libpq/bin" ]] && path=("$HOMEBREW_PREFIX/opt/libpq/bin" $path)
 fi
 path=("$HOME/.local/bin" "$HOME/bin" $path)
 export HOMEBREW_BUNDLE_FILE_GLOBAL="$DOTFILES_DIR/Brewfile"
@@ -58,7 +59,6 @@ if [[ ! -f "$_zsh_plugins_cache" || "$_zsh_plugins" -nt "$_zsh_plugins_cache" ||
       print -u2 -- 'Plugin rebuild failed; retaining the previous bundle.'
   fi
 fi
-# Load plugins at the end, after all integrations have registered their widgets.
 
 # Starship Prompt
 export STARSHIP_CONFIG="$DOTFILES_DIR/starship.toml"
@@ -125,19 +125,16 @@ fi
 if [[ -z $CLAUDECODE ]] && command -v bat >/dev/null 2>&1; then
   alias cat="bat --paging=never"
 fi
-if command -v dust >/dev/null 2>&1; then
-  alias dus="dust -X .git -X node_modules"
-else
-  alias dus="ncdu --color dark -rr -x --exclude .git --exclude node_modules"
-fi
+command -v dust >/dev/null 2>&1 && alias dus="dust -X .git -X node_modules"
 
 export EDITOR="code --wait --reuse-window"
 export VISUAL="code --wait --reuse-window"
-export STM32CubeMX_PATH=/Applications/STMicroelectronics/STM32CubeMX.app/Contents/Resources
+export CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1
 
 # Machine-specific settings, such as company proxies and aliases; git-ignored.
 [[ -f "$DOTFILES_DIR/.local.zsh" ]] && source "$DOTFILES_DIR/.local.zsh"
 
+# Load plugins last, after all integrations have registered their widgets.
 # Starship owns the prompt; only load OMZ's Git helpers, without its async prompt.
 zstyle ':omz:alpha:lib:git' async-prompt no
 [[ -f "$_zsh_plugins_cache" ]] && source "$_zsh_plugins_cache"
